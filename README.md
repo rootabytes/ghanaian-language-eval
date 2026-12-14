@@ -15,9 +15,9 @@ Neither is classroom text. **We found no classroom Twi test set.**
 
 ### Results
 
-Mean sentence chrF (0 to 100), the share of sentences scoring 50 or more ("usable": a threshold we chose, not a human judgement), and the share identical to the reference once case, spaces and punctuation are ignored ("match").
+Mean sentence chrF (0 to 100), the share of sentences scoring 50 or more ("usable"; this is a fixed score threshold, not a human rating), and the share identical to the reference once case, spaces and punctuation are ignored ("match").
 
-**crowd674 (native-speaker sentences, the one to quote)**
+**crowd674: sentences written by native speakers (the main test set)**
 
 | System | Open weights | Mean chrF | Median | Usable | Match |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Mean sentence chrF (0 to 100), the share of sentences scoring 50 or more ("usabl
 
 The full table, with both NLLB target codes for every size and the akuapem150 results, is in [results/twi/summary.csv](results/twi/summary.csv).
 
-### Is the gap between the best closed and the best open system we tested real?
+### Best closed system against best open system tested
 
 Paired bootstrap over the 674 sentences, 10,000 resamples ([results/twi/bootstrap_crowd674.json](results/twi/bootstrap_crowd674.json)):
 
@@ -41,14 +41,14 @@ Paired bootstrap over the 674 sentences, 10,000 resamples ([results/twi/bootstra
 
 On akuapem150 the order flips (NLLB-200 3.3B 57.81, Sonnet 5 55.53), but that gap is not distinguishable from chance either (95% interval -1.6 to 6.1; [results/twi/bootstrap_akuapem150.json](results/twi/bootstrap_akuapem150.json)). Because the 150's references began as machine output, that set should not be used to rank systems.
 
-### What this shows, and what it does not
+### Findings and limitations
 
 - Of the systems tested, the best open model (NLLB-200 3.3B) is within about 2 points of the best closed one (Claude Sonnet 5) on everyday Twi, and **neither writes a "usable" sentence (chrF 50 or more) more than about 40% of the time.**
-- Only these systems were run: two closed (Claude Sonnet 5 and Haiku 4.5) and two open families (NLLB-200 and MADLAD-400). Ghana NLP's Khaya, Google Translate and other open models were not tested, so this says nothing about them.
+- The systems tested were two closed (Claude Sonnet 5 and Haiku 4.5) and two open families (NLLB-200 and MADLAD-400). The results do not apply to Ghana NLP's Khaya, Google Translate or other open models, which were not tested.
 - Each Claude model got one prompt, with no examples, asking for Akuapem Twi, while the 674 references mix dialects. A different prompt could change the Claude scores.
-- These are single-sentence translation scores. They say nothing about writing a lesson, which an NLLB model cannot do on its own.
+- These are single-sentence translation scores. They do not measure lesson writing, which a translation model such as NLLB cannot do on its own.
 - chrF compares characters with one reference. A correct translation worded differently from the reference scores lower than it deserves; human judgement is still needed.
-- **Memorisation check, a weak one:** if a system had trained on the test references it might reproduce them unusually often. On akuapem150, NLLB-200 3.3B matches the reference no more often than Claude Sonnet 5 (16.0% each), so we saw no sign of this. The corpus has been public since 2021, so both systems may have seen it, and equal match rates cannot rule that out.
+- **Memorisation:** a system trained on the test references might reproduce them unusually often. On akuapem150, NLLB-200 3.3B and Claude Sonnet 5 match the reference equally often (16.0% each), which gives no sign of this. The check is weak: the corpus has been public since 2021, so both systems may have seen it.
 
 ## Repository layout
 
